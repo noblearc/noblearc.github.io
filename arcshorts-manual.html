@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="description" content="아크 쇼츠 사용설명서 — 설치부터 쇼츠 완성, API 키 발급까지"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아크 쇼츠 사용설명서</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#0d0b1a;color:#dcd9ea;display:flex;min-height:100vh}
+#toc{position:fixed;top:0;left:0;width:280px;height:100vh;background:#13102a;border-right:1px solid #26204a;overflow-y:auto;padding-bottom:40px}
+#toc-header{padding:24px 20px 16px;border-bottom:1px solid #26204a}
+#toc-header .logo{font-size:12px;color:#b9a8ff;font-weight:700;letter-spacing:2px;margin-bottom:6px}
+#toc-header h1{font-size:15px;color:#fff;line-height:1.4}
+#toc ul{list-style:none;padding:12px 0}
+#toc li a{display:block;padding:9px 20px;font-size:13.5px;color:#b7b1d3;text-decoration:none;border-left:3px solid transparent;line-height:1.4}
+#toc li.sub a{padding:6px 20px 6px 36px;font-size:12.5px;color:#857ea6}
+#toc li a:hover,.toc-active{color:#cbbcff!important;background:rgba(124,92,255,.12)!important;border-left-color:#8b6cff!important}
+#content{margin-left:280px;padding:48px 56px;max-width:1040px;width:100%}
+#main-title{font-size:28px;font-weight:700;color:#cbbcff;margin-bottom:8px}
+#main-sub{font-size:13.5px;color:#857ea6;margin-bottom:40px;padding-bottom:22px;border-bottom:1px solid #26204a}
+h2{font-size:20px;font-weight:700;color:#fff;margin:60px 0 18px;padding:16px 20px;background:#1b1640;border-left:4px solid #8b6cff;border-radius:0 8px 8px 0}
+h3{font-size:16px;font-weight:700;color:#cbbcff;margin:36px 0 14px;padding:10px 16px;background:rgba(124,92,255,.08);border-left:3px solid rgba(139,108,255,.5);border-radius:0 6px 6px 0}
+.lead{color:#a59fc6;font-size:14px;margin:-8px 0 16px 4px}
+p{font-size:15px;line-height:1.9;color:#d6d2e8;margin-bottom:8px;padding:0 4px}
+.img-wrap{margin:18px 0 12px;border-radius:10px;overflow:hidden;border:1px solid #26204a;background:#090716}
+.img-wrap img{width:100%;display:block}
+.card{background:#16123a;border:1px solid #2d2660;border-radius:12px;padding:16px 20px;margin:16px 0}
+.card b{color:#fff;font-size:15.5px}
+.pts{margin:10px 0 2px 20px}.pts li{font-size:14.5px;line-height:1.9;color:#d6d2e8}
+.note{background:rgba(255,205,60,.07);border:1px solid rgba(255,205,60,.35);border-radius:10px;padding:14px 18px;font-size:14.5px;line-height:1.8;margin:12px 0 20px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.flow div{background:#16123a;border:1px solid #352d70;border-radius:12px;padding:14px;text-align:center}
+.flow span{font-size:30px;display:block}.flow b{display:block;color:#fff;margin:6px 0 2px}.flow small{color:#9790b5}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 22px}.row3 img{width:100%;border-radius:10px;border:1px solid #26204a;display:block}.row3 small{display:block;text-align:center;color:#9790b5;margin-top:4px;font-size:12.5px}
+.vlink{display:inline-block;margin:-6px 0 14px 4px;font-size:13.5px;color:#ffcd3c;text-decoration:none;border:1px solid rgba(255,205,60,.4);border-radius:20px;padding:5px 14px}.vlink:hover{background:rgba(255,205,60,.12)}
+.video{position:relative;padding-top:56.25%;margin:18px 0 12px;border-radius:12px;overflow:hidden;border:1px solid #26204a;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}.btn{display:inline-block;padding:11px 18px;border-radius:10px;background:#8b6cff;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px}.btn.alt{background:#ffcd3c;color:#1a1530}.btn:hover{filter:brightness(1.1)}
+@media(max-width:820px){#toc{display:none}#content{margin-left:0;padding:24px 16px}.flow,.row3{grid-template-columns:1fr 1fr}}</style></head><body>
+<nav id="toc"><div id="toc-header"><div class="logo">ARC SHORTS</div><h1>아크 쇼츠<br>사용설명서</h1></div><ul>
+<li class=""><a href="#intro">아크 쇼츠 사용설명서</a></li><li class=""><a href="#m-c1">1. 설치와 처음 실행</a></li><li class=""><a href="#m-c2">2. 설정</a></li><li class=""><a href="#m-c3">3. 정보성 쇼츠 만들기</a></li><li class=""><a href="#m-c4">4. 편집기</a></li><li class=""><a href="#m-c5">5. 영상 완성 · 보관함</a></li><li class=""><a href="#m-c6">6. 홍보성 쇼츠</a></li><li class=""><a href="#m-c7">7. 링크 → 쇼츠</a></li><li class=""><a href="#m-c8">8. 롱폼 → 쇼츠</a></li><li class=""><a href="#m-c9">9. 카톡 대화 · 사연 낭독</a></li><li class=""><a href="#m-c10">10. 리서치센터</a></li><li class=""><a href="#m-c11">11. 후원하기 · 제작 문의</a></li><li class=""><a href="#m-c12">12. 사용 요령 · 문제 해결</a></li><li class=""><a href="#keys">14. API 키 발급 방법</a></li><li class="sub"><a href="#k-groq">14-1. Groq API 키 발급 (필수 · 무료)</a></li><li class="sub"><a href="#k-el">14-2. 일레븐랩스 API 키 발급 (선택)</a></li><li class="sub"><a href="#k-yt">14-3. 유튜브 데이터 API 키 발급 (선택 · 리서치센터)</a></li>
+</ul></nav>
+<main id="content"><div id="main-title">아크 쇼츠 사용설명서</div><div id="main-sub">주제 한 줄 · 사진과 영상으로 모션그래픽 쇼츠 완성 · 설치부터 API 키 발급까지 · 노블아크 (Noble Arc)</div>
+<h2 id="intro">아크 쇼츠 사용설명서</h2>
+<div class="note">이 설명서는 <b>사용설명 영상</b>과 같은 내용입니다. 화면에 나오는 상호(샘플 베이커리)·연락처(010-0000-0000)·키는 모두 <b>예시</b>이거나 가린 값입니다. 왼쪽 목차를 누르면 원하는 부분으로 바로 이동합니다.</div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/zamcth2mV2Y" title="아크 쇼츠 사용설명 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="btns"><a class="btn" href="https://youtu.be/zamcth2mV2Y" target="_blank" rel="noopener">▶ 유튜브에서 사용설명 영상 보기</a><a class="btn alt" href="https://github.com/noblearc/arc-shorts-releases/releases/latest" target="_blank" rel="noopener">⬇ 아크 쇼츠 무료 다운로드 (최신 버전)</a></div>
+<div class="flow"><div><span>✏️</span><b>주제 · 자료</b><small>한 줄 + 사진·영상</small></div><div><span>🤖</span><b>AI 대본·장면</b><small>수십 초</small></div><div><span>🎬</span><b>편집기</b><small>보고 고치기</small></div><div><span>✅</span><b>영상 완성</b><small>목소리·자막·음악</small></div></div>
+<p>가지고 있는 사진과 영상을 넣으면 그 사진과 영상이 장면마다 들어가고, 그 위에서 숫자와 글자가 움직이는 모션그래픽이 만들어집니다. 사진이 없어도 모션그래픽만으로 영상을 만들 수 있습니다.</p>
+<div class="card"><b>만드는 방법 5가지</b>
+<ul class="pts"><li>정보성 쇼츠 — 주제 한 줄로 정보 영상</li><li>홍보성 쇼츠 — 가게·상품 사진으로 홍보 영상</li><li>링크 → 쇼츠 — 블로그·뉴스 글을 영상으로</li><li>롱폼 → 쇼츠 — 긴 영상에서 쇼츠 여러 편</li><li>리서치센터 — 뜨는 주제 찾기</li></ul>
+</div>
+<p>만드는 방법은 다섯 가지입니다. 주제 한 줄로 만드는 정보성 쇼츠, 가게와 상품 사진으로 만드는 홍보성 쇼츠, 블로그나 뉴스 글 주소로 만드는 링크 쇼츠, 긴 영상에서 쇼츠 여러 편을 뽑아내는 롱폼 쇼츠, 그리고 요즘 뜨는 주제를 찾아 주는 리서치센터가 있습니다.</p>
+<div class="card"><b>준비물</b>
+<ul class="pts"><li>윈도우 PC + 인터넷</li><li>Groq 무료 키 하나 (AI 대본 · 사진 분석)</li><li>없어도 OK — 키 없이 30초 체험</li><li>선택 — 일레븐랩스 · 유튜브 API 키</li></ul>
+</div>
+<p>준비물은 간단합니다. 윈도우 컴퓨터와 인터넷, 그리고 그록이라는 서비스의 무료 키 하나면 모든 기능을 쓸 수 있습니다. 키가 없어도 30초 체험은 바로 해 볼 수 있습니다. 더 자연스러운 목소리를 원할 때 쓰는 일레븐랩스 키와, 리서치센터에 쓰는 유튜브 키는 필요할 때만 넣는 선택 사항입니다.</p>
+<div class="card"><b>이 영상의 순서</b>
+<ul class="pts"><li>설치 · 처음 실행 · 설정</li><li>정보성 쇼츠 만들기 → 편집기 → 완성</li><li>홍보성 쇼츠 · 링크 · 롱폼 · 카톡 · 사연</li><li>리서치센터 · 후원하기 · 문제 해결</li><li>키 발급 영상 (Groq · 일레븐랩스 · 유튜브)</li></ul>
+</div>
+<p>이 영상은 이런 순서로 진행됩니다. 먼저 설치와 설정을 알려 드리고, 실제로 홈카페 라떼 쇼츠를 처음부터 끝까지 만들어 보겠습니다. 이어서 동네 빵집 홍보 쇼츠와 나머지 만들기 방법을 보여 드리고, 마지막에는 키를 발급받는 방법을 차례로 안내합니다.</p>
+<h2 id="m-c1">1. 설치와 처음 실행</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=108" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (1:48)</a>
+<div class="lead">설치 파일 → 바탕화면 아이콘 → 30초 체험</div>
+<div class="card"><b>설치 방법</b>
+<ul class="pts"><li>설치 파일 ArcShorts-Setup 더블클릭</li><li>파란 &quot;Windows의 PC 보호&quot; 창 → [추가 정보] → [실행]</li><li>설치 화면은 그대로 [다음] → [설치]</li><li>바탕화면 [아크 쇼츠] 아이콘으로 실행</li></ul>
+</div>
+<p>설치는 어렵지 않습니다. 받은 설치 파일을 더블클릭합니다. 이때 윈도우에서 파란색 PC 보호 창이 나올 수 있는데, 추가 정보를 누른 다음 실행을 누르면 됩니다. 인터넷에서 받은 새 프로그램을 처음 열 때 흔히 나오는 창이니 걱정하지 않으셔도 됩니다. 설치 화면은 그대로 다음과 설치를 누르고, 끝나면 바탕화면의 아크 쇼츠 아이콘으로 켭니다.</p>
+<div class="card"><b>Windows의 PC 보호</b><p style="margin-top:8px">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다. → [추가 정보]를 누르면 아래에 [실행] 버튼이 나타납니다.</p></div>
+<p>파란 창이 나오면 왼쪽 위의 추가 정보라는 글자를 누르세요. 그러면 아래에 실행 버튼이 나타나고, 그 버튼을 누르면 설치가 시작됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a01_001.webp" loading="lazy" alt="화면"></div>
+<p>처음 켜면 홈 화면이 나옵니다.</p>
+<p>왼쪽 메뉴에는 홈, 만들기, 보관함, 리서치, 설정, 후원하기가 있고, 맨 아래에는 밝기 전환 버튼과 프로그램 버전이 있습니다.</p>
+<p>가운데 카드 다섯 개가 만드는 방법입니다.</p>
+<p>오른쪽 위의 키 없이 30초 체험하기를 누르면, 아무 키 없이도 바로 예시 영상을 만들어 볼 수 있습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a02_001.webp" loading="lazy" alt="화면"></div>
+<p>체험을 누르면 예시 장면들이 담긴 편집기가 바로 열립니다.</p>
+<p>왼쪽은 미리보기, 가운데는 장면 목록, 오른쪽은 장면 편집 칸입니다.</p>
+<p>편집기는 뒤에서 자세히 알려 드리고, 지금은 오른쪽 위의 영상 만들기를 눌러 보겠습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a03_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_a03_002.webp" loading="lazy" alt="화면"></div>
+<p>영상 만들기를 누르면 목소리 만들기, 화면 그리기, 소리 섞기, 마무리 순서로 진행 상황이 보입니다.</p>
+<p>체험 영상은 30초 정도면 완성됩니다.</p>
+<p>완성되면 바로 재생해 볼 수 있습니다.</p>
+<p>이렇게 체험이 잘 되면 프로그램이 정상적으로 설치된 것입니다.</p>
+<h2 id="m-c2">2. 설정</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=218" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (3:38)</a>
+<div class="lead">Groq 키 · 고급 설정 · 저장 폴더 · 배경음악</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_a05_001.webp" loading="lazy" alt="화면"></div>
+<p>왼쪽 메뉴에서 설정을 누르면 맨 위에 AI 키 칸이 있습니다.</p>
+<p>그록 무료 키 하나면 대본 쓰기와 사진 분석까지 모든 기능을 쓸 수 있습니다.</p>
+<p>오른쪽의 발급을 누르면 키를 받는 사이트가 열립니다.</p>
+<p>그록 키를 받는 방법은 이 영상 뒤쪽에서 자세히 보여 드립니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a06_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_a06_002.webp" loading="lazy" alt="화면"></div>
+<p>받은 키를 이 칸에 붙여 넣고 키 저장을 누릅니다.</p>
+<p>저장되면 그록 옆에 초록색으로 연결됨이 표시됩니다.</p>
+<p>키 칸에는 앞의 네 글자만 보이고 나머지는 가려집니다.</p>
+<p>키는 이 컴퓨터에만 저장되고, 해당 서비스를 부를 때만 쓰입니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a08_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_a08_002.webp" loading="lazy" alt="화면"></div>
+<p>고급 설정을 펼치면 유료 인공지능인 오픈에이아이와 클로드, 그리고 더 자연스러운 유료 목소리인 일레븐랩스와 타입캐스트, 그리고 리서치센터에 쓰는 유튜브 데이터 에이피아이 칸이 나옵니다.</p>
+<p>모두 없어도 되는 선택 사항입니다.</p>
+<p>아래의 AI 사용 순서에서 유료 인공지능을 직접 켰을 때만 유료 키가 쓰이기 때문에, 모르게 요금이 나가는 일은 없습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a10_001.webp" loading="lazy" alt="화면"></div>
+<p>저장 폴더에서는 만든 영상이 저장될 폴더를 바꿀 수 있습니다.</p>
+<p>그 아래 유튜브 연결은 만든 영상을 프로그램에서 바로 유튜브에 올릴 때 쓰는 선택 기능입니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a11_001.webp" loading="lazy" alt="화면"></div>
+<p>영상 끝 작은 표시는 영상 마지막 2초에 메이드 위드 아크 쇼츠가 작게 나오는 기능인데, 원하지 않으면 끌 수 있습니다.</p>
+<p>배경음악은 가지고 있는 음악 파일을 고르고, 막대로 크기를 정합니다.</p>
+<p>여기서 정한 음악과 크기가 새 영상의 기본값이 됩니다.</p>
+<p>무료 음악이 필요하면 아래의 무료 배경음악 받으러 가기를 누르세요.</p>
+<p>유튜브 오디오 보관함이 열립니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_a12_001.webp" loading="lazy" alt="화면"></div>
+<p>맨 아래 프로그램 정보에서는 지금 버전을 볼 수 있습니다.</p>
+<p>새 버전이 나오면 프로그램이 알아서 받아 두고 화면 위쪽에 지금 다시 시작 띠를 띄웁니다.</p>
+<p>그 버튼만 누르면 업데이트가 끝납니다.</p>
+<h2 id="m-c3">3. 정보성 쇼츠 만들기</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=348" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (5:48)</a>
+<div class="lead">주제 한 줄 + 사진·영상 → AI 대본·장면</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b01_001.webp" loading="lazy" alt="화면"></div>
+<p>홈에서 정보성 쇼츠를 누르면 이 화면이 나옵니다.</p>
+<p>맨 위 칸에 어떤 쇼츠를 만들지 한 줄로 적습니다.</p>
+<p>그 아래에서 형식을 고르는데, 기본은 모션그래픽이고 카톡 대화와 사연 낭독도 있습니다.</p>
+<p>카톡 대화와 사연 낭독은 뒤에서 따로 보여 드립니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b02_001.webp" loading="lazy" alt="화면"></div>
+<p>주제를 적고, 그 아래 참고 자료 칸에는 기사나 메모를 붙여 넣습니다.</p>
+<p>자료를 넣으면 인공지능이 그 내용을 바탕으로 더 정확하게 대본을 씁니다.</p>
+<p>특히 숫자나 통계가 중요한 주제라면 자료를 꼭 넣어 주세요.</p>
+<p>이번에는 라떼 만드는 요령을 짧게 메모해 넣었습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b03_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b03_002.webp" loading="lazy" alt="화면"></div>
+<p>다음은 사진과 영상입니다.</p>
+<p>가지고 있는 사진과 영상을 이 칸에 끌어다 놓거나, 추가 버튼으로 넣습니다.</p>
+<p>이번에는 라떼 사진 네 장과 짧은 영상 두 개를 넣었습니다.</p>
+<p>넣으면 인공지능이 사진마다 무엇이 찍혔는지 보고 짧은 설명을 붙여 둡니다.</p>
+<p>이 설명을 보고 어울리는 장면에 사진과 영상을 배치합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b05_001.webp" loading="lazy" alt="화면"></div>
+<p>그 아래에서 영상 길이와 말투를 고릅니다.</p>
+<p>길이는 15초부터 60초까지, 말투는 친근하게, 전문가처럼, 뉴스처럼, 재밌게 중에서 고를 수 있습니다.</p>
+<p>다 정했으면 다음을 누릅니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b06_001.webp" loading="lazy" alt="화면"></div>
+<p>두 번째 단계는 스타일입니다.</p>
+<p>위쪽에서 테마 여섯 가지 중 하나를 고르면 오른쪽 미리보기가 바로 바뀝니다.</p>
+<p>이번에는 종이와 형광펜 느낌의 클린 페이퍼를 골랐습니다.</p>
+<p>아래에서 자막 모양과 목소리를 고르고, 배경음악은 설정에서 정한 음악이 기본으로 들어와 있습니다.</p>
+<p>목소리는 무료 엣지 목소리가 기본이고, 옆의 들어보기로 미리 들을 수 있습니다.</p>
+<p>모두 정했으면 AI로 대본·장면 만들기를 누릅니다.</p>
+<h2 id="m-c4">4. 편집기</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=473" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (7:53)</a>
+<div class="lead">보고 · 고치고 · 미리 보고 · 영상 만들기</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b08_001.webp" loading="lazy" alt="화면"></div>
+<p>편집기는 세 칸으로 되어 있습니다.</p>
+<p>왼쪽은 미리보기, 가운데는 장면 목록, 오른쪽은 고른 장면을 고치는 칸입니다.</p>
+<p>장면 목록 위를 보면 첨부한 사진·영상 6/6 사용 중이라고 나옵니다.</p>
+<p>넣은 사진과 영상이 하나도 빠짐없이 영상에 들어갔다는 뜻입니다.</p>
+<p>장면 카드 오른쪽의 작은 그림으로 어느 장면에 어떤 사진이 들어갔는지 한눈에 볼 수 있습니다.</p>
+<p>배경이라고 적힌 그림은, 그 사진 위에서 모션그래픽이 움직이는 장면이라는 표시입니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b09_001.webp" loading="lazy" alt="화면"></div>
+<p>장면 카드를 누르면 미리보기가 그 장면으로 이동합니다.</p>
+<p>오른쪽에서는 장면 종류와 나레이션, 즉 읽어 줄 문장을 고칠 수 있습니다.</p>
+<p>들어보기를 누르면 목소리로 미리 듣고, AI로 다르게를 누르면 그 장면만 새로 써 줍니다.</p>
+<p>이때 넣어 둔 사진은 그대로 남습니다.</p>
+<p>아래의 화면 글자에서는 제목 같은 글자를 고치는데, 칸마다 글자 수 제한이 있어서 화면에 넘치지 않습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b10_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b10_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b10_003.webp" loading="lazy" alt="화면"></div>
+<p>사진 장면에는 사진·영상 칸이 있습니다.</p>
+<p>칸을 누르면 넣어 둔 사진과 영상이 모두 나오고, 다른 것을 누르면 바로 바뀝니다.</p>
+<p>새로 버튼으로 다른 사진을 더 넣을 수도 있습니다.</p>
+<p>사진 대신 영상을 골라도 되는데, 그러면 그 자리에서 영상이 재생됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b12_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b12_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b12_003.webp" loading="lazy" alt="화면"></div>
+<p>숫자나 단계처럼 사진 칸이 없는 장면에는 배경 사진·영상 칸이 있습니다.</p>
+<p>여기에 사진을 넣으면 그 사진 위에서 모션그래픽이 움직입니다.</p>
+<p>옆의 글씨가 잘 보이게 덮기에서 연하게, 보통, 진하게 중 하나를 고릅니다.</p>
+<p>진하게를 고르면 글씨가 더 또렷해지고, 연하게를 고르면 사진이 더 잘 보입니다.</p>
+<p>사진과 글씨 중 무엇을 더 보여 줄지에 맞춰 고르면 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b15_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b15_002.webp" loading="lazy" alt="화면"></div>
+<p>장면 종류를 바꾸면 화면 글자 칸도 그 종류에 맞게 바뀝니다.</p>
+<p>사진 장면을 숫자 장면 같은 다른 종류로 바꿔도 사진은 버려지지 않고 배경으로 옮겨집니다.</p>
+<p>카드를 끌어서 순서를 바꾸고, 위쪽의 버튼으로 장면을 복제하거나 지울 수 있으며, 맨 아래 장면 추가로 새 장면을 넣습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b17_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b17_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b17_003.webp" loading="lazy" alt="화면"></div>
+<p>위쪽 줄에서는 영상 전체를 바꿉니다.</p>
+<p>테마를 바꾸거나, 스타일 섞기로 같은 내용에 색과 배치, 넘어가는 효과만 새로 섞을 수 있습니다.</p>
+<p>템플릿·크기 버튼을 누르면 영상 크기 네 가지와 디자인 템플릿 서른 가지가 나옵니다.</p>
+<p>크기는 세로 쇼츠, 인스타 피드, 정사각, 가로 유튜브 중에서 고르고, 장면은 그 크기에 맞게 다시 배치됩니다.</p>
+<p>템플릿은 영상을 잡지 표지나 신문 같은 틀 안에 넣어 줍니다.</p>
+<p>매거진 표지를 고르면 미리보기가 이렇게 바뀝니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_b19_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b19_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b19_003.webp" loading="lazy" alt="화면"></div>
+<p>만약 넣은 사진을 장면에서 빼면, 목록 위에 안 쓴 사진이 작은 그림으로 나타납니다.</p>
+<p>이 상태에서 영상 만들기를 누르면, 안 쓴 사진이 있다고 알려 주는 띠가 뜹니다.</p>
+<p>배경으로 깔기를 누르면 모션그래픽 장면의 배경으로 들어가고, 사진 장면으로 넣기를 누르면 사진이 크게 나오는 장면이 더해집니다.</p>
+<p>그냥 만들기를 누르면 빼고 만듭니다.</p>
+<p>그래서 의도하지 않게 사진이 빠질 일이 없습니다.</p>
+<h2 id="m-c5">5. 영상 완성 · 보관함</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=694" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (11:34)</a>
+<div class="lead">목소리 → 화면 → 소리 → 마무리</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b23_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b23_002.webp" loading="lazy" alt="화면"></div>
+<p>영상 만들기를 누르면 목소리를 만들고, 화면을 그리고, 소리를 섞어서 마무리합니다.</p>
+<p>1분짜리 영상이면 보통 1분에서 3분 정도 걸립니다.</p>
+<p>완성되면 바로 재생해 볼 수 있고, 오른쪽에는 유튜브에 붙여 넣을 제목과 설명, 해시태그가 준비되어 있어 복사 버튼만 누르면 됩니다.</p>
+<p>폴더 열기를 누르면 영상 파일이 있는 곳이 열립니다.</p>
+<div class="row3"><div><img src="arcshorts-manual/res_info_0.webp" loading="lazy"><small>정보성 쇼츠 — 홈카페 라떼 3단계 · 장면 1</small></div><div><img src="arcshorts-manual/res_info_1.webp" loading="lazy"><small>정보성 쇼츠 — 홈카페 라떼 3단계 · 장면 2</small></div><div><img src="arcshorts-manual/res_info_2.webp" loading="lazy"><small>정보성 쇼츠 — 홈카페 라떼 3단계 · 장면 3</small></div></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b24_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_b24_002.webp" loading="lazy" alt="화면"></div>
+<p>완성된 영상을 보면 넣은 라떼 사진과 영상이 장면마다 들어가 있고, 그 위로 단계와 숫자가 움직입니다.</p>
+<p>유튜브에 바로 올리기 버튼도 있는데, 설정에서 유튜브 채널을 연결해 두면 공개 범위와 예약 공개까지 정해서 바로 올릴 수 있습니다.</p>
+<p>만든 영상은 왼쪽 메뉴의 보관함에 차곡차곡 모이고, 다시 편집해서 고쳐 만들 수도 있습니다.</p>
+<h2 id="m-c6">6. 홍보성 쇼츠</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=818" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (13:38)</a>
+<div class="lead">가게·상품 사진 + 브랜드 키트 → 홍보 영상</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_c01_001.webp" loading="lazy" alt="화면"></div>
+<p>홈에서 홍보성 쇼츠를 누르면 맨 위에 업종이 나옵니다.</p>
+<p>업종을 고르면 그 업종에 어울리는 장면 흐름을 인공지능에게 알려 줍니다.</p>
+<p>빵집이니 카페를 골랐습니다.</p>
+<p>오른쪽은 브랜드 키트로, 상호와 로고, 브랜드 색, 전화번호를 넣는 곳입니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_c02_001.webp" loading="lazy" alt="화면"></div>
+<p>사진과 영상은 최대 열두 개까지 넣을 수 있습니다.</p>
+<p>가게 외관과 빵 진열대, 흰 배경의 크루아상, 매장 안, 케이크, 바게트 사진, 가격 포스터, 그리고 짧은 영상 두 개를 넣었습니다.</p>
+<p>흰 배경 상품 사진은 흰 여백을 자동으로 잘라 상품이 크게 보이게 해 줍니다.</p>
+<p>가격표나 포스터처럼 글씨가 많은 사진은 배경으로 깔지 않고, 잘리지 않게 한 장 통째로 크게 보여 줍니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_c03_001.webp" loading="lazy" alt="화면"></div>
+<p>다음으로 무엇을 홍보하는지와 특징을 적습니다.</p>
+<p>가격과 혜택, 고객 후기는 선택입니다.</p>
+<p>여기서 중요한 점은, 가격과 혜택과 후기는 여기에 적은 것만 영상에 들어간다는 것입니다.</p>
+<p>없는 할인이나 후기를 인공지능이 지어내지 않도록 막아 두었기 때문에, 허위 광고 걱정을 덜 수 있습니다.</p>
+<p>이번에는 혜택에 12월 빵 축제 전 품목 10% 할인을 적었고, 후기는 비워 두어서 후기 장면은 만들지 않습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_c04_001.webp" loading="lazy" alt="화면"></div>
+<p>오른쪽 브랜드 키트에는 로고 그림을 넣고 상호와 한 줄 소개, 전화번호를 적었습니다.</p>
+<p>이 브랜드 저장을 누르면 다음에 홍보 영상을 만들 때 그대로 불러옵니다.</p>
+<p>브랜드 정보는 영상 왼쪽 위의 상호 표시와 마지막 연락처 장면에 들어갑니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_c05_001.webp" loading="lazy" alt="화면"></div>
+<p>다음을 누르고 스타일에서 테마를 고른 뒤, AI로 만들기를 누릅니다.</p>
+<p>이번에는 흑백 잡지 느낌의 모노 에디토리얼을 골랐습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_c06_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_c06_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_c06_003.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_c06_004.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_c06_005.webp" loading="lazy" alt="화면"></div>
+<p>편집기가 열리면 이번에도 넣은 사진과 영상이 모두 쓰였는지 먼저 확인합니다.</p>
+<p>가격 포스터는 글씨가 잘리지 않게 한 장 통째로 크게 들어갔습니다.</p>
+<p>오븐에서 빵을 꺼내는 영상은 영상 클립 장면으로 재생됩니다.</p>
+<p>특징 카드 장면은 매장 사진 위에서 글자 카드가 움직입니다.</p>
+<p>마지막 장면에는 브랜드 키트의 전화번호가 자동으로 들어가고, 누르는 버튼 모양의 연락처 장면이 만들어집니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_c07_001.webp" loading="lazy" alt="화면"></div>
+<p>영상 만들기를 누르면 홍보 영상이 완성됩니다.</p>
+<p>바로 재생해서 확인해 보겠습니다.</p>
+<div class="row3"><div><img src="arcshorts-manual/res_promo_0.webp" loading="lazy"><small>홍보성 쇼츠 — 샘플 베이커리 · 장면 1</small></div><div><img src="arcshorts-manual/res_promo_1.webp" loading="lazy"><small>홍보성 쇼츠 — 샘플 베이커리 · 장면 2</small></div><div><img src="arcshorts-manual/res_promo_2.webp" loading="lazy"><small>홍보성 쇼츠 — 샘플 베이커리 · 장면 3</small></div></div>
+<h2 id="m-c7">7. 링크 → 쇼츠</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1036" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (17:16)</a>
+<div class="lead">블로그 · 뉴스 · 상품 페이지 주소</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_d01_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_d01_002.webp" loading="lazy" alt="화면"></div>
+<p>홈에서 링크 쇼츠를 누르고, 블로그나 뉴스, 상품 페이지 주소를 붙여 넣은 뒤 읽기를 누릅니다.</p>
+<p>프로그램이 그 페이지의 글과 사진을 가져와서 보여 줍니다.</p>
+<p>쓸 사진은 체크로 고르고, 아래에서 정보성 쇼츠로 만들지 홍보성 쇼츠로 만들지 고르면 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_d02_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_d02_002.webp" loading="lazy" alt="화면"></div>
+<p>정보성을 고르면 읽어 온 글과 사진이 정보성 쇼츠 첫 화면에 그대로 채워집니다.</p>
+<p>그다음은 앞에서 본 것과 똑같이 다음, AI로 만들기를 누르면 됩니다.</p>
+<p>영상 오른쪽 위에는 출처가 작게 표시됩니다.</p>
+<h2 id="m-c8">8. 롱폼 → 쇼츠</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1080" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (18:00)</a>
+<div class="lead">긴 영상에서 쇼츠 여러 편</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_e01_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_e01_002.webp" loading="lazy" alt="화면"></div>
+<p>홈에서 롱폼 쇼츠를 누르고, 긴 영상 파일을 고르거나 끌어다 놓습니다.</p>
+<p>본인 유튜브 영상이라면 주소를 넣어도 됩니다.</p>
+<p>이때 유튜브 주소는 본인 영상이나 허락받은 영상만 써야 합니다.</p>
+<p>쇼츠 구간 찾기를 누르면 영상 속 말소리를 글자로 받아 적고, 인공지능이 쇼츠로 만들기 좋은 구간을 찾아 줍니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_e02_001.webp" loading="lazy" alt="화면"></div>
+<p>왼쪽에서 원본 영상을 볼 수 있고, 오른쪽에는 쇼츠 후보가 점수 높은 순서로 나옵니다.</p>
+<p>후보마다 제목과 화면 위 문구를 고칠 수 있고, 시작과 끝 시각을 조금씩 늘리거나 줄일 수 있습니다.</p>
+<p>구간 보기를 누르면 그 부분만 재생됩니다.</p>
+<p>왼쪽 아래에서는 배치를 고르는데, 영상 카드, 세로 꽉 채우기, 그리고 사람이 말하는 영상이면 얼굴을 따라 화면을 옮기는 얼굴 따라가기가 있습니다.</p>
+<p>테마와 자막, 영상 크기도 고를 수 있고, 원본 영상에 자막이 박혀 있다면 원본 자막 가리기를 켜면 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_e03_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_e03_002.webp" loading="lazy" alt="화면"></div>
+<p>쓸 후보에 체크하고 선택한 편 만들기를 누르면 여러 편을 차례로 만듭니다.</p>
+<p>이번에는 3분짜리 영상에서 쇼츠 세 편이 완성됐습니다.</p>
+<div class="row3"><div><img src="arcshorts-manual/res_long_0.webp" loading="lazy"><small>롱폼 → 쇼츠 · 장면 1</small></div><div><img src="arcshorts-manual/res_long_1.webp" loading="lazy"><small>롱폼 → 쇼츠 · 장면 2</small></div><div><img src="arcshorts-manual/res_long_2.webp" loading="lazy"><small>롱폼 → 쇼츠 · 장면 3</small></div></div>
+<h2 id="m-c9">9. 카톡 대화 · 사연 낭독</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1218" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (20:18)</a>
+<div class="lead">정보성 쇼츠의 다른 형식</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_f01_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_f01_002.webp" loading="lazy" alt="화면"></div>
+<p>정보성 쇼츠에서 형식을 카톡 대화로 바꾸면, 두 사람이 메신저로 대화하는 영상으로 정보를 전합니다.</p>
+<p>이름, 콜론, 말 형식으로 한 줄씩 대화를 붙여 넣으면 인공지능 없이 그대로 대화가 만들어지고, 비워 두면 인공지능이 대화를 지어 줍니다.</p>
+<p>목소리는 두 개가 번갈아 읽고, 편집기에서 말한 사람을 바꿀 수 있습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_f02_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_f02_002.webp" loading="lazy" alt="화면"></div>
+<p>사연 낭독은 커뮤니티 사연처럼 글을 읽어 주는 형식입니다.</p>
+<p>내 사연을 붙여 넣으면 그대로 읽어 주고, 읽고 있는 문장이 진하게 표시됩니다.</p>
+<p>비워 두면 인공지능이 가상의 사연을 짓고, 화면에 AI 각색, 가상의 이야기라고 표시합니다.</p>
+<h2 id="m-c10">10. 리서치센터</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1270" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (21:10)</a>
+<div class="lead">뜨는 주제 찾기 → 바로 쇼츠로</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_g00_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_g00_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_g00_003.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_g00_004.webp" loading="lazy" alt="화면"></div>
+<p>리서치센터는 유튜브 데이터 에이피아이 키가 있어야 쓸 수 있습니다.</p>
+<p>이 키는 프로그램을 쓰시는 분이 각자 무료로 발급받은 본인 키를 넣는 방식입니다.</p>
+<p>설정에서 고급 설정을 펼치면 맨 아래에 유튜브 데이터 에이피아이 칸이 있습니다.</p>
+<p>발급받은 키를 붙여 넣고 키 저장을 누르면 연결됨이 표시됩니다.</p>
+<p>발급 방법은 이 영상 뒤쪽에서 안내합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_g01_001.webp" loading="lazy" alt="화면"></div>
+<p>키를 넣으면 리서치센터를 쓸 수 있습니다.</p>
+<p>위쪽 탭은 떡상 검색, 경쟁자 분석, 채널 즐겨찾기, 뉴스 트렌드 네 가지입니다.</p>
+<p>떡상 검색에 키워드를 넣고 찾기를 누르면, 구독자에 비해 조회수가 높게 나온 영상들을 찾아 줍니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_g02_001.webp" loading="lazy" alt="화면"></div>
+<p>카드 왼쪽 위의 빨간 숫자가 구독자 수 대비 조회수 배수입니다.</p>
+<p>이 숫자가 클수록 작은 채널인데도 많이 본 영상이라는 뜻이라, 따라 해 볼 만한 주제입니다.</p>
+<p>마음에 드는 영상에서 이 주제로 만들기를 누르면 그 제목이 정보성 쇼츠의 주제로 바로 들어갑니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_g03_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_g03_002.webp" loading="lazy" alt="화면"></div>
+<p>경쟁자 분석에는 채널 주소나 핸들을 넣고 분석을 누릅니다.</p>
+<p>최근 영상의 평균과 중간 조회수, 일주일에 몇 개를 올리는지, 쇼츠 비율, 그리고 많이 올리는 시간대와 요일을 보여 줍니다.</p>
+<p>아래에는 그 채널에서 가장 많이 본 영상이 나옵니다.</p>
+<p>채널 즐겨찾기에 벤치마킹할 채널을 넣어 두면 새 영상을 모아 볼 수 있고, 뉴스 트렌드에서는 최신 뉴스를 주제로 쓸 수 있습니다.</p>
+<h2 id="m-c11">11. 후원하기 · 제작 문의</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1378" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (22:58)</a>
+<div class="lead">무료 프로그램 · 맞춤 제작</div>
+<div class="img-wrap"><img src="arcshorts-manual/m_h01_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_h01_002.webp" loading="lazy" alt="화면"></div>
+<p>아크 쇼츠는 무료 프로그램입니다.</p>
+<p>마음에 드셨다면 왼쪽 메뉴의 후원하기에서 계좌번호를 복사해 응원해 주세요.</p>
+<p>후원하지 않아도 모든 기능을 똑같이 쓸 수 있습니다.</p>
+<p>그리고 노블아크에서는 원하는 영상 연출, 원하는 블로그 글 스타일, 원하는 업무 방식 그대로 결과물이 나오도록 프로그램을 맞춤으로 만들어 드립니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/m_h02_001.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_h02_002.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/m_h02_003.webp" loading="lazy" alt="화면"></div>
+<p>원하는 결과물과 지금은 어떻게 만들고 있는지, 원하는 느낌의 예시 주소를 적고 메일로 보내기를 누르면 됩니다.</p>
+<p>위쪽의 예시 버튼을 누르면 내용이 채워집니다.</p>
+<p>가능한지, 기간과 비용이 어느 정도인지 먼저 무료로 답해 드립니다.</p>
+<p>아래에는 노블아크가 직접 만들어 운영 중인 프로그램들이 있습니다.</p>
+<h2 id="m-c12">12. 사용 요령 · 문제 해결</h2>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1433" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (23:53)</a>
+<div class="lead">이럴 땐 이렇게</div>
+<div class="card"><b>사용 요령</b>
+<ul class="pts"><li>숫자·통계가 중요한 주제 → 참고 자료를 붙여 넣기</li><li>다른 곳(Flow 등 AI 영상 도구)에서 만든 영상도 넣을 수 있음</li><li>사진은 세로(9:16) 사진이 가장 잘 어울림</li><li>마음에 안 드는 장면만 [AI로 다르게]</li></ul>
+</div>
+<p>먼저 사용 요령입니다. 숫자나 통계가 중요한 주제는 참고 자료를 붙여 넣으면 훨씬 정확해집니다. 플로우 같은 다른 인공지능 영상 도구에서 만든 영상도 사진·영상 칸이나 배경에 그대로 넣을 수 있습니다. 사진은 세로 사진이 가장 잘 어울리고, 마음에 안 드는 장면만 AI로 다르게를 눌러 바꾸면 됩니다.</p>
+<div class="card"><b>이럴 땐 이렇게</b>
+<ul class="pts"><li>&quot;AI가 바빠요&quot; → 1~2분 뒤 다시 (내 글로라도 장면을 나눠 줌)</li><li>영상 만들기 실패 → [편집으로 돌아가기] 후 다시</li><li>목소리가 이상한 문장 → 나레이션 띄어쓰기·숫자 표기 고치기</li><li>업데이트는 자동 · 문의는 후원하기의 메일</li></ul>
+</div>
+<p>문제가 생겼을 때입니다. 인공지능이 바쁘다는 안내가 나오면 1~2분 뒤에 다시 누르세요. 그동안에는 내가 쓴 글로 장면을 나눠서라도 만들어 줍니다. 영상 만들기가 실패하면 편집으로 돌아가기를 누른 뒤 다시 시도하면 됩니다. 목소리가 어색하게 읽는 문장이 있으면 나레이션의 띄어쓰기나 숫자 표기를 고쳐 보세요. 업데이트는 자동으로 되고, 궁금한 점은 후원하기 화면의 메일로 보내 주시면 됩니다.</p>
+<div class="card"><b>이어서 보실 키 발급 영상</b>
+<ul class="pts"><li>Groq API 키 발급 (필수 · 무료)</li><li>일레븐랩스 API 키 발급 (선택 · 자연스러운 목소리)</li><li>유튜브 데이터 API 키 발급 (선택 · 리서치센터)</li></ul>
+</div>
+<p>여기까지가 아크 쇼츠 사용 방법입니다. 이어서 키를 발급받는 방법을 차례로 보여 드립니다. 먼저 꼭 필요한 그록 무료 키, 다음은 자연스러운 목소리를 원할 때 쓰는 일레븐랩스 키, 마지막으로 리서치센터에 쓰는 유튜브 데이터 에이피아이 키입니다. 필요한 부분만 골라 보셔도 됩니다.</p>
+<h2 id="keys">14. API 키 발급 방법</h2>
+<p>키는 세 가지입니다. 꼭 필요한 것은 Groq 무료 키 하나이고, 일레븐랩스 키(더 자연스러운 목소리)와 유튜브 데이터 API 키(리서치센터)는 쓰고 싶을 때만 발급하면 됩니다.</p>
+<h3 id="k-groq">14-1. Groq API 키 발급 (필수 · 무료)</h3>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1529" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (25:29)</a>
+<div class="card"><b>발급 순서</b>
+<ul class="pts"><li>Groq 사이트 접속 · 로그인</li><li>API Keys 메뉴에서 새 키 만들기</li><li>한 번만 보이는 키 복사</li><li>아크 쇼츠 [설정]에 붙여 넣기</li></ul>
+</div>
+<p>전체 순서는 이렇습니다. Groq 사이트에 들어가 로그인하고, API 키 메뉴에서 새 키를 만든 뒤, 딱 한 번만 보이는 키를 복사해서 아크 쇼츠의 설정에 붙여 넣으면 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_001.webp" loading="lazy" alt="화면"></div>
+<p>먼저 구글에서 Groq를 검색합니다.</p>
+<p>검색창에 groq라고 입력하면 아래에 관련 검색어가 나타납니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_002.webp" loading="lazy" alt="화면"></div>
+<p>검색 결과 맨 위에 있는 주소가 groq.com, 공식 사이트입니다.</p>
+<p>이 제목을 눌러 접속합니다.</p>
+<p>비슷한 이름의 가짜 사이트도 있으니, 주소가 정확히 groq.com인지 꼭 확인하세요.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_003.webp" loading="lazy" alt="화면"></div>
+<p>사이트에 들어가면 오른쪽 위에 주황색 버튼이 있습니다.</p>
+<p>START BUILDING 버튼을 누릅니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_004.webp" loading="lazy" alt="화면"></div>
+<p>로그인 화면입니다.</p>
+<p>구글 계정, 깃허브 계정, 이메일 중에서 편한 방법을 고르면 됩니다.</p>
+<p>처음이라면 이 화면에서 계정이 새로 만들어집니다.</p>
+<p>보통은 구글 계정으로 계속하기가 가장 간편합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_005.webp" loading="lazy" alt="화면"></div>
+<p>로그인하면 대시보드가 열립니다.</p>
+<p>업그레이드 버튼 아래에는 오늘 청구되는 금액이 없고 사용한 만큼 내는 종량제라는 안내가 있습니다.</p>
+<p>키를 만들려면 오른쪽 위의 API Keys 메뉴를 누릅니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_006.webp" loading="lazy" alt="화면"></div>
+<p>API 키 화면입니다.</p>
+<p>지금까지 만든 키가 이름, 만든 날짜, 마지막 사용일, 만료일, 24시간 사용량과 함께 표시됩니다.</p>
+<p>새 키를 만들려면 오른쪽 위의 Create API Key 버튼을 누릅니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_007.webp" loading="lazy" alt="화면"></div>
+<p>키 만들기 창이 열립니다.</p>
+<p>위쪽의 표시 이름은 나중에 구분하기 위한 이름이고, 아래에서는 키의 만료 기간을 정합니다.</p>
+<p>만료 없음이 기본이고, 7일, 30일, 60일, 90일, 또는 직접 날짜를 정하는 Custom 중에서 고를 수 있습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_008.webp" loading="lazy" alt="화면"></div>
+<p>표시 이름에는 알아보기 쉬운 이름을 적으세요.</p>
+<p>예시에서는 auto key라고 적었습니다.</p>
+<p>만료일을 직접 정하려면 Custom을 고르고 날짜를 선택하면 됩니다.</p>
+<p>만료일이 지나면 키는 더 이상 쓸 수 없으니, 정해 두셨다면 그 전에 새 키로 바꿔 주셔야 합니다.</p>
+<p>만료 없음을 고르면 그런 걱정은 없습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_009.webp" loading="lazy" alt="화면"></div>
+<p>이름과 만료 기간을 정했다면 오른쪽 아래의 Submit 버튼을 누릅니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_010.webp" loading="lazy" alt="화면"></div>
+<p>키가 만들어졌습니다.</p>
+<p>이 창에서만 키 전체를 볼 수 있습니다.</p>
+<p>창에도 지금 복사하세요, 다시 표시되지 않는다는 안내가 있습니다.</p>
+<p>Copy 버튼을 눌러 복사한 다음, 메모장 같은 곳에 바로 붙여 넣어 따로 저장해 두세요.</p>
+<p>이 화면에는 실제 키가 나오기 때문에, 영상에서는 예시 키로 대체했습니다.</p>
+<h3 id="gq-c04">4. 아크 쇼츠에 키 넣기</h3>
+<div class="img-wrap"><img src="arcshorts-manual/gq_011.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/gq_012.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/gq_013.webp" loading="lazy" alt="화면"></div>
+<p>아크 쇼츠 왼쪽 메뉴에서 설정을 누르면, 맨 위에 Groq 키 칸이 있습니다.</p>
+<p>복사해 둔 키를 이 칸에 붙여 넣고, 오른쪽 아래의 키 저장을 누릅니다.</p>
+<p>저장되면 Groq 이름 옆에 초록색으로 연결됨이 표시됩니다.</p>
+<p>키 칸에는 앞의 네 글자만 보이고 나머지는 가려지니 안심하셔도 됩니다.</p>
+<div class="card"><b>키를 사용할 때</b>
+<ul class="pts"><li>아크 쇼츠 [설정] → Groq 칸에 붙여 넣고 키 저장</li><li>키는 비밀번호와 같습니다</li><li>다른 사람에게 보여 주지 않기</li><li>인터넷·영상·캡처에 올리지 않기</li></ul>
+</div>
+<p>발급받은 키는 아크 쇼츠 설정의 Groq 칸에 붙여 넣고 저장하면 됩니다. 키는 비밀번호와 같으니, 다른 사람에게 보여 주거나 공개된 곳에 올리지 마세요.</p>
+<div class="img-wrap"><img src="arcshorts-manual/gq_014.webp" loading="lazy" alt="화면"></div>
+<p>키를 잃어버렸다면 다시 볼 수 없습니다.</p>
+<p>이 목록에서 휴지통 아이콘으로 그 키를 삭제하고, 새로 만들면 됩니다.</p>
+<p>키가 다른 사람에게 노출됐다고 의심될 때도 같은 방법으로 삭제하세요.</p>
+<h3 id="k-el">14-2. 일레븐랩스 API 키 발급 (선택)</h3>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=1783" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (29:43)</a>
+<div class="card"><b>진행 순서</b>
+<ul class="pts"><li>일레븐랩스 접속 · 계정 만들기</li><li>Developers → API Keys 화면 열기</li><li>Create Key · 권한 설정</li><li>발급된 키 복사 (한 번만 표시)</li><li>아크 쇼츠 [설정] → 고급 설정에 입력</li></ul>
+</div>
+<p>전체 순서는 이렇습니다. 먼저 일레븐랩스에 접속해서 계정을 만듭니다. 다음으로 왼쪽 메뉴의 Developers에서 API Keys 화면을 엽니다. 그다음 Create Key로 키를 만들면서 필요한 권한만 켭니다. 마지막으로 발급된 키를 복사해서 아크 쇼츠 설정의 고급 설정에 붙여 넣습니다.</p>
+<div class="card"><b>시작하기 전에</b>
+<ul class="pts"><li>일레븐랩스는 선택 사항 (기본은 무료 Edge 음성)</li><li>글자 수만큼 크레딧이 차감됨</li><li>무료 플랜은 크레딧 · 음성이 제한적</li><li>상업적 이용 조건은 공식 요금제 페이지에서 확인</li></ul>
+</div>
+<p>먼저 알아 둘 점입니다. 일레븐랩스는 선택 사항입니다. 아크 쇼츠에는 Edge 음성이라는 무료 목소리가 기본으로 들어 있어서, 키가 없어도 쇼츠를 만들 수 있습니다. 일레븐랩스는 더 자연스러운 목소리를 원할 때 추가로 쓰는 것입니다. 글자 수만큼 크레딧이 차감되고, 무료 플랜은 매달 제공되는 크레딧과 사용할 수 있는 음성이 제한적입니다. 또 무료 플랜의 결과물은 상업적으로 쓰는 데 제한이 있어서, 수익이 나는 유튜브 채널에 쓰실 계획이라면 유료 플랜의 조건을 공식 요금제 페이지에서 꼭 확인하세요.</p>
+<h3 id="el-c01">1. 접속과 가입</h3>
+<div class="img-wrap"><img src="arcshorts-manual/el_001.webp" loading="lazy" alt="화면"></div>
+<p>구글 검색창에 일레븐랩스라고 입력합니다.</p>
+<p>영어로 ElevenLabs라고 써도 됩니다.</p>
+<p>자동완성 목록에서 소프트웨어 체인이라고 표시되는 항목이 일레븐랩스이고, 그냥 검색을 눌러도 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_002.webp" loading="lazy" alt="화면"></div>
+<p>검색 결과 맨 위의 ElevenLabs 항목을 누릅니다.</p>
+<p>주소가 elevenlabs.io로 시작하는지 꼭 확인하세요.</p>
+<p>오른쪽에는 회사 소개가 나오고, 아래쪽의 신문 기사 같은 결과는 공식 사이트가 아닙니다.</p>
+<p>비슷한 이름의 광고 사이트에 들어가지 않도록 주의하세요.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_003.webp" loading="lazy" alt="화면"></div>
+<p>일레븐랩스 첫 화면입니다.</p>
+<p>위쪽에 제품, 솔루션, 요금제 같은 메뉴가 있고, 오른쪽 위에 로그인 버튼이 있습니다.</p>
+<p>처음이라면 왼쪽의 회원가입 버튼을 누릅니다.</p>
+<p>이미 계정이 있다면 로그인을 눌러 다음 단계로 넘어가세요.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_004.webp" loading="lazy" alt="화면"></div>
+<p>계정 생성하기 화면입니다.</p>
+<p>가장 쉬운 방법은 위의 Google로 가입하기 버튼입니다.</p>
+<p>이메일로 가입하려면 이메일과 비밀번호를 입력하고, 약관 동의에 체크한 뒤 가입하기를 누릅니다.</p>
+<p>가입 직후 이메일 인증 안내가 나오면 안내에 따라 인증을 마치세요.</p>
+<p>이미 등록했다면 맨 아래의 로그인을 누릅니다.</p>
+<h3 id="el-c02">2. API Keys 화면 열기</h3>
+<div class="img-wrap"><img src="arcshorts-manual/el_005.webp" loading="lazy" alt="화면"></div>
+<p>로그인하면 왼쪽에 메뉴가 길게 나옵니다.</p>
+<p>화면은 영어로 표시됩니다.</p>
+<p>Voices, Studio, Text to Speech 같은 항목이 있는데, 키를 만들려면 이 메뉴를 쓰지 않습니다.</p>
+<p>맨 아래쪽으로 내려가면 Developers가 있습니다.</p>
+<p>화살표가 가리키는 이 항목을 클릭합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_006.webp" loading="lazy" alt="화면"></div>
+<p>Developers 화면이 열렸습니다.</p>
+<p>위쪽에 Overview, API Keys, Webhooks 같은 탭이 있고 지금은 Overview입니다.</p>
+<p>가운데는 개발자용 예제 코드이니 신경 쓰지 않아도 됩니다.</p>
+<p>왼쪽 아래의 Usage에는 이번 달에 쓴 크레딧과 전체 크레딧, 현재 플랜이 표시되고, 오른쪽 Quick Links의 Create an API Key로도 키를 만들 수 있습니다.</p>
+<p>이 영상에서는 위쪽의 API Keys 탭을 눌러 이동합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_007.webp" loading="lazy" alt="화면"></div>
+<p>API Keys 화면입니다.</p>
+<p>위쪽 설명대로 접근 수준이 다른 키를 여러 개 만들 수 있습니다.</p>
+<p>표에는 키의 이름, 가려진 키, 만든 날짜, 만료일, 켜짐 스위치가 보이고, 키 전체는 만든 직후 한 번만 표시되기 때문에 여기서는 끝 네 글자만 나옵니다.</p>
+<p>필요 없는 키는 오른쪽 점 세 개 메뉴에서 삭제할 수 있습니다.</p>
+<p>오른쪽 위의 Create Key 버튼을 누릅니다.</p>
+<h3 id="el-c03">3. 키 만들기와 권한</h3>
+<div class="img-wrap"><img src="arcshorts-manual/el_008.webp" loading="lazy" alt="화면"></div>
+<p>Create API Key 창이 오른쪽에서 열립니다.</p>
+<p>맨 위 Name은 키의 이름입니다.</p>
+<p>임의의 이름이 미리 채워져 있는데 알아보기 쉽게 Postia처럼 바꿔도 됩니다.</p>
+<p>Expire After는 만료 시점이고, Never로 두면 만료되지 않습니다.</p>
+<p>그 아래 Restrict Key 스위치가 켜져 있으면 이 키로 쓸 수 있는 기능을 직접 고르는 방식입니다.</p>
+<p>Usage Limits는 이 키로 쓸 수 있는 크레딧의 상한이고, 비워 두면 Unlimited, 즉 제한이 없습니다.</p>
+<p>예상치 못한 소모가 걱정된다면 여기에 숫자를 넣어 두는 것도 좋은 방법입니다.</p>
+<p>아래 Endpoints 목록에서 아크 쇼츠가 쓰는 기능은 Text to Speech와 Voices 두 가지입니다.</p>
+<p>Text to Speech는 글을 소리로 바꾸는 기능이므로 오른쪽의 Access를 누릅니다.</p>
+<p>목록을 한참 내려가면 Voices가 있는데, 음성 목록을 불러오는 데 쓰이므로 Read를 선택합니다.</p>
+<p>나머지 항목은 No Access 그대로 두면 됩니다.</p>
+<p>권한 고르기가 번거롭다면 Restrict Key 스위치를 꺼서 제한 없는 키로 만들 수도 있지만, 키가 유출됐을 때 위험이 커지니 필요한 권한만 켜는 방법을 권합니다.</p>
+<p>설정이 끝났으면 맨 아래 오른쪽의 Create Key를 누릅니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_009.webp" loading="lazy" alt="화면"></div>
+<p>키가 만들어지면 이런 창이 뜹니다.</p>
+<p>이것이 새로 발급된 API 키이고, 창을 닫으면 다시 볼 수 없다는 안내가 영어로 적혀 있습니다.</p>
+<p>가운데 칸에 키 전체가 보이는데, 영상에서는 가렸습니다.</p>
+<p>오른쪽 아래의 Copy to Clipboard 버튼을 눌러 복사하세요.</p>
+<p>복사한 키는 바로 프로그램에 붙여 넣거나, 안전한 곳에 임시로 적어 두세요.</p>
+<p>혹시 복사하지 못하고 창을 닫았다면 걱정하지 마세요.</p>
+<p>그 키는 목록에서 삭제하고, 새로 만들면 됩니다.</p>
+<p>뒤쪽 목록에는 방금 만든 키가 맨 위에 추가된 것이 보입니다.</p>
+<h3 id="el-c04">4. 아크 쇼츠에 입력</h3>
+<div class="img-wrap"><img src="arcshorts-manual/el_010.webp" loading="lazy" alt="화면"></div>
+<p>아크 쇼츠 왼쪽 메뉴에서 설정을 누르고, 키 칸 아래의 고급 설정을 펼칩니다.</p>
+<p>일레븐랩스 칸에 복사한 키를 붙여 넣고 아래의 키 저장을 누릅니다.</p>
+<p>저장되면 일레븐랩스 이름 옆에 초록색으로 연결됨이 표시됩니다.</p>
+<p>키 칸에는 앞의 네 글자만 보이고 나머지는 가려집니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/el_011.webp" loading="lazy" alt="화면"></div>
+<p>키를 저장했다면, 영상을 만들 때 목소리를 일레븐랩스로 고르면 됩니다.</p>
+<p>만들기의 두 번째 단계인 스타일 화면에서 목소리의 일레븐랩스를 누르면, 내 계정의 목소리 목록이 자동으로 나타납니다.</p>
+<p>마음에 드는 목소리를 누르고 옆의 들어보기로 미리 들을 수 있는데, 미리 듣기에도 소량의 크레딧이 차감됩니다.</p>
+<div class="card"><b>음성이 만들어지지 않을 때</b>
+<ul class="pts"><li>키 앞뒤 공백 · 일부만 복사했는지</li><li>Text to Speech = Access · Voices = Read 확인</li><li>Usage 의 남은 크레딧과 플랜 제한 확인</li><li>해결되지 않으면 키를 새로 만들어 다시 입력</li></ul>
+</div>
+<p>키를 넣었는데 음성이 만들어지지 않는다면 이런 점을 확인하세요. 키 앞뒤에 공백이 들어가지 않았는지, 일부만 복사하지 않았는지 보세요. 권한 설정에서 Text to Speech를 Access로, Voices를 Read로 켰는지도 확인합니다. 크레딧을 모두 썼거나 플랜의 제한에 걸려도 실패하는데, 이때는 Developers의 Usage에서 남은 크레딧을 확인하세요. 그래도 안 되면 키를 지우고 새로 만들어 다시 입력하면 대부분 해결됩니다.</p>
+<div class="card"><b>키를 사용할 때</b>
+<ul class="pts"><li>키는 비밀번호처럼 다른 사람에게 보여 주지 않기</li><li>영상 · 캡처 · 인터넷에 올리지 않기</li><li>노출 의심 시 삭제 후 새 키로 교체</li><li>필요한 권한만 켜고, 사용 상한 걸어 두기</li></ul>
+</div>
+<p>마지막으로 정리합니다. 키는 비밀번호와 같습니다. 다른 사람에게 보여 주지 말고, 영상이나 캡처, 인터넷에 올리지 마세요. 노출됐다고 느껴지면 API Keys 화면에서 그 키를 삭제하고 새 키를 만든 뒤 프로그램에 다시 입력하세요. 예상하지 못한 크레딧 소모가 있다면 키에 사용 상한을 걸어 두는 것도 도움이 됩니다.</p>
+<h3 id="k-yt">14-3. 유튜브 데이터 API 키 발급 (선택 · 리서치센터)</h3>
+<a class="vlink" href="https://youtu.be/zamcth2mV2Y?t=2303" target="_blank" rel="noopener">▶ 이 부분 영상으로 보기 (38:23)</a>
+<div class="card"><b>진행 순서</b>
+<ul class="pts"><li>구글 클라우드 콘솔 접속</li><li>새 프로젝트 만들기</li><li>YouTube Data API v3 사용 설정</li><li>사용자 인증 정보 → API 키 만들기 · API 제한</li><li>키 복사 → 아크 쇼츠에 넣기</li></ul>
+</div>
+<p>전체 순서는 이렇습니다. 먼저 구글 클라우드 콘솔에 접속합니다. 다음으로 키를 담을 새 프로젝트를 만듭니다. 그다음 API 라이브러리에서 YouTube Data API v3를 사용 설정합니다. 이어서 사용자 인증 정보에서 API 키를 만들고, 사용할 수 있는 API를 유튜브로 제한합니다. 마지막으로 발급된 키를 복사해서 아크 쇼츠에 넣습니다.</p>
+<div class="card"><b>시작하기 전에</b>
+<ul class="pts"><li>구글 계정만 있으면 키를 만들 수 있음</li><li>촬영 계정은 결제 수단을 요구하지 않았음</li><li>처음이라면 약관 동의 · 무료 체험 안내가 나올 수 있음</li><li>하루 사용량 한도가 있음 (초과 시 시간이 지나야 다시 사용)</li></ul>
+</div>
+<p>먼저 알아 둘 점입니다. 구글 계정이 있으면 누구나 키를 만들 수 있고, 촬영한 계정에서는 키를 만드는 과정에서 결제 수단을 요구하지 않았습니다. 다만 구글 클라우드를 처음 쓰면 약관 동의나 무료 체험 안내 화면이 나올 수 있는데, 이 키만 필요하다면 체험을 시작하지 않고 넘어가도 됩니다. 또 유튜브 API에는 하루 사용량 한도가 있어서, 검색을 아주 많이 하면 한도 초과 오류가 나고 시간이 지나 한도가 다시 채워지면 사용할 수 있습니다.</p>
+<h3 id="yt-c01">1. 구글 클라우드 콘솔 접속</h3>
+<div class="img-wrap"><img src="arcshorts-manual/yt_001.webp" loading="lazy" alt="화면"></div>
+<p>구글 검색창에 구글 클라우드 콘솔이라고 입력합니다.</p>
+<p>자동완성 목록에는 콘솔 주소가 함께 나오는 항목도 있습니다.</p>
+<p>그냥 검색을 눌러도 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_002.webp" loading="lazy" alt="화면"></div>
+<p>검색 결과 맨 위에 Google Cloud Console이 나옵니다.</p>
+<p>위쪽에 광고라고 표시된 결과이고, 주소가 cloud.google.com인 구글 공식 사이트입니다.</p>
+<p>이 제목을 클릭합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_003.webp" loading="lazy" alt="화면"></div>
+<p>구글 클라우드 콘솔에 로그인하라는 안내 화면입니다.</p>
+<p>파란색 내 콘솔로 이동 버튼을 누릅니다.</p>
+<p>구글 계정에 로그인되어 있지 않다면 이때 로그인 화면이 나오니 키를 만들 계정으로 로그인하세요.</p>
+<h3 id="yt-c02">2. 새 프로젝트 만들기</h3>
+<div class="img-wrap"><img src="arcshorts-manual/yt_004.webp" loading="lazy" alt="화면"></div>
+<p>구글 클라우드의 시작하기 화면입니다.</p>
+<p>위쪽의 작업 중인 프로젝트 이름을 누르면 프로젝트 선택 창이 열립니다.</p>
+<p>이미 만들어 둔 프로젝트가 있다면 목록에 나오고, 그중 하나를 골라서 써도 됩니다.</p>
+<p>이 영상에서는 키를 따로 관리하기 위해 새로 만들겠습니다.</p>
+<p>창 오른쪽 위의 새 프로젝트 버튼을 클릭합니다.</p>
+<p>영상에서는 프로젝트 번호와 다른 프로젝트의 이름, 아이디를 가렸습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_005.webp" loading="lazy" alt="화면"></div>
+<p>새 프로젝트 화면입니다.</p>
+<p>프로젝트 이름에는 알아보기 쉬운 이름을 입력합니다.</p>
+<p>예시에서는 youtube key라고 썼습니다.</p>
+<p>이름 아래의 프로젝트 아이디는 자동으로 만들어지고, 나중에 바꿀 수 없습니다.</p>
+<p>위쪽 노란 안내는 프로젝트를 만들 수 있는 남은 개수에 관한 것이어서, 그냥 넘어가면 됩니다.</p>
+<p>상위 리소스는 조직 없음 그대로 두고, 만들기를 누릅니다.</p>
+<h3 id="yt-c03">3. YouTube Data API 사용 설정</h3>
+<div class="img-wrap"><img src="arcshorts-manual/yt_006.webp" loading="lazy" alt="화면"></div>
+<p>프로젝트가 만들어지면 위쪽에 프로젝트 이름이 표시됩니다.</p>
+<p>왼쪽 위의 세 줄 메뉴를 열고 API 및 서비스에 마우스를 올리면 오른쪽에 하위 메뉴가 펼쳐집니다.</p>
+<p>그중 라이브러리를 클릭합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_007.webp" loading="lazy" alt="화면"></div>
+<p>API 라이브러리 화면입니다.</p>
+<p>가운데 검색창에 YouTube Data API v3라고 입력합니다.</p>
+<p>입력하면 아래에 같은 이름의 자동완성이 나오니 그것을 눌러도 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_008.webp" loading="lazy" alt="화면"></div>
+<p>검색 결과가 한 개 나옵니다.</p>
+<p>빨간 유튜브 아이콘이 있는 YouTube Data API v3 카드를 클릭합니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_009.webp" loading="lazy" alt="화면"></div>
+<p>제품 세부정보 화면입니다.</p>
+<p>이 API가 유튜브의 영상, 재생목록, 채널 정보에 접근하게 해 준다는 설명이 영어로 적혀 있습니다.</p>
+<p>파란색 사용 버튼을 누르면 이 프로젝트에서 유튜브 데이터 API를 쓸 수 있게 됩니다.</p>
+<h3 id="yt-c04">4. API 키 만들기</h3>
+<div class="img-wrap"><img src="arcshorts-manual/yt_010.webp" loading="lazy" alt="화면"></div>
+<p>사용을 누르면 이런 API 서비스 세부정보 화면으로 넘어갑니다.</p>
+<p>상태가 사용 설정됨으로 바뀐 것을 확인하세요.</p>
+<p>아래 탭의 할당량 및 시스템 한도에서는 하루 사용량 한도를 볼 수 있습니다.</p>
+<p>이제 왼쪽 메뉴에서 사용자 인증 정보를 클릭합니다.</p>
+<p>키는 이 메뉴에서 만듭니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_011.webp" loading="lazy" alt="화면"></div>
+<p>사용자 인증 정보 화면입니다.</p>
+<p>아래에 API 키, OAuth 2.0 클라이언트 아이디, 서비스 계정 표가 있고 지금은 모두 비어 있습니다.</p>
+<p>위쪽의 사용자 인증 정보 만들기 버튼을 누르면 메뉴가 펼쳐집니다.</p>
+<p>첫 번째 항목 API 키를 클릭합니다.</p>
+<p>두 번째 항목인 OAuth 클라이언트 아이디는 영상 업로드 연결에 쓰이는데, 이것은 다음 영상에서 다룹니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_012.webp" loading="lazy" alt="화면"></div>
+<p>오른쪽에 API 키 만들기 창이 열립니다.</p>
+<p>맨 위 이름 칸에는 미리 API 키 1개라고 채워져 있는데, 알아보기 쉽게 유튜브 키처럼 바꿔도 됩니다.</p>
+<p>아래 API 제한사항 선택 칸을 누르면 목록이 열리고, 필터 칸에 youtube라고 입력하면 YouTube Data API v3 한 개만 나옵니다.</p>
+<p>이 항목의 체크 상자를 켜고 확인을 누릅니다.</p>
+<p>이렇게 하면 키가 유출되더라도 유튜브 데이터 API 외에는 쓸 수 없어서 안전합니다.</p>
+<p>아래 애플리케이션 제한사항은 없음 그대로 두면 되고, 마지막으로 만들기를 클릭합니다.</p>
+<p>위쪽 안내문의 서비스 계정 필요는 다른 API에 해당하는 내용이니 신경 쓰지 않아도 됩니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_013.webp" loading="lazy" alt="화면"></div>
+<p>API 키 생성 완료 창이 나옵니다.</p>
+<p>가운데 API 키 칸에 발급된 키가 보이는데, 영상에서는 가렸습니다.</p>
+<p>오른쪽 끝의 복사 아이콘을 누르면 키가 복사됩니다.</p>
+<p>아래 권장사항에는 불필요한 키는 삭제하고, 코드 저장소에 키를 올리지 말라는 내용이 적혀 있습니다.</p>
+<p>복사했다면 닫기를 누릅니다.</p>
+<p>키는 이 창을 닫은 뒤에도 사용자 인증 정보 화면의 API 키 목록에서 다시 확인할 수 있습니다.</p>
+<h3 id="yt-c05">5. 아크 쇼츠에서 쓰기</h3>
+<div class="img-wrap"><img src="arcshorts-manual/yt_014.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/yt_015.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/yt_016.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/yt_017.webp" loading="lazy" alt="화면"></div>
+<p>이 키는 아크 쇼츠를 쓰시는 분이 각자 발급받은 본인 키를 넣는 방식입니다.</p>
+<p>아크 쇼츠의 설정에서 고급 설정을 펼치면, 맨 아래에 YouTube Data API 칸이 있습니다.</p>
+<p>여기에 복사한 키를 붙여 넣고 키 저장을 누릅니다.</p>
+<p>연결됨이 표시되면 끝입니다.</p>
+<p>키는 이 컴퓨터에만 저장되고, 화면에는 앞 네 글자만 보입니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_018.webp" loading="lazy" alt="화면"></div>
+<p>키를 넣으면 왼쪽 메뉴의 리서치센터를 쓸 수 있습니다.</p>
+<p>위쪽 탭은 떡상 검색, 경쟁자 분석, 채널 즐겨찾기, 뉴스 트렌드 네 가지입니다.</p>
+<p>오른쪽 위에는 오늘 쓴 유튜브 API 사용량이 표시되어, 하루 한도를 얼마나 썼는지 알 수 있습니다.</p>
+<div class="img-wrap"><img src="arcshorts-manual/yt_019.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/yt_020.webp" loading="lazy" alt="화면"></div>
+<div class="img-wrap"><img src="arcshorts-manual/yt_021.webp" loading="lazy" alt="화면"></div>
+<p>떡상 검색에 키워드를 넣고 찾기를 누르면, 구독자에 비해 조회수가 높게 나온 영상들을 찾아 줍니다.</p>
+<p>경쟁자 분석에서는 채널의 평균 조회수와 주로 올리는 요일, 시간대를 볼 수 있습니다.</p>
+<p>키가 맞지 않거나 하루 한도를 넘기면 리서치센터에 오류 안내가 나오니, 이어지는 확인 방법을 참고하세요.</p>
+<div class="card"><b>조회가 되지 않을 때</b>
+<ul class="pts"><li>키 앞뒤 공백 · 일부만 복사했는지</li><li>YouTube Data API v3 가 사용 설정됨인지</li><li>API 제한사항에 YouTube Data API v3 가 있는지</li><li>하루 사용량 한도를 넘기지 않았는지</li><li>해결되지 않으면 키를 새로 만들어 다시 입력</li></ul>
+</div>
+<p>키를 넣었는데 오류가 나거나 조회가 되지 않는다면 이렇게 확인하세요. 먼저 키 앞뒤에 공백이 들어가지 않았는지, 일부만 복사하지 않았는지 보세요. 다음으로 YouTube Data API v3가 사용 설정됨 상태인지 구글 클라우드의 API 및 서비스에서 확인합니다. API 제한사항에서 유튜브 데이터 API를 체크하지 않았다면 키 설정을 수정해서 추가하세요. 하루 사용량 한도를 넘겼다면 한도가 다시 채워질 때까지 기다려야 합니다. 그래도 해결되지 않으면 키를 새로 만들어 다시 입력하면 됩니다.</p>
+<div class="card"><b>키를 사용할 때</b>
+<ul class="pts"><li>키는 비밀번호처럼 다른 사람에게 보여 주지 않기</li><li>영상 · 캡처 · 인터넷에 올리지 않기</li><li>노출 의심 시 삭제 후 새 키로 교체</li><li>API 제한(YouTube Data API v3)을 걸어 두기</li></ul>
+</div>
+<p>마지막으로 정리합니다. 키는 비밀번호와 같습니다. 다른 사람에게 보여 주지 말고, 영상이나 캡처, 인터넷에 올리지 마세요. 노출됐다고 느껴지면 사용자 인증 정보에서 그 키를 삭제하고 새로 만든 뒤 프로그램에 다시 입력하세요. 필요 없어진 키는 삭제하고, API 제한을 항상 걸어 두는 것을 권합니다.</p>
+<p style="margin-top:60px;color:#6f6a8f;font-size:12.5px">설명 영상 배경음악: Kevin MacLeod - Wallpaper (CC BY 4.0) incompetech.com</p>
+</main><script>const links=[...document.querySelectorAll('#toc a')];const secs=links.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+addEventListener('scroll',()=>{let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s}links.forEach(a=>a.classList.toggle('toc-active',a.hash.slice(1)===cur.id))},{passive:true});</script></body></html>
